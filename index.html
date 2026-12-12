@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gdzie najebało białego — raport śnieżny z Alp</title>
+<meta name="description" content="Świeże opady śniegu, pokrywa śnieżna i prognoza dla ośrodków narciarskich w Alpach." />
+<meta name="color-scheme" content="dark" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070c15'/%3E%3Cpath d='M6 23 13 11l4 6 2-3 7 9z' fill='%237dd3fc'/%3E%3C/svg%3E" />
+</head>
+<body>
+<a class="skip" href="#explore">Przejdź do ośrodków</a>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M2 19 9 6l3.6 6.2L15 8.4 22 19H2Z" fill="currentColor" opacity=".9"/><path d="m6.6 19 2.4-4 2.2 3.4" stroke="#070c15" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </span>
+      Gdzie <span class="brand-alt">najebało</span> białego
+    </a>
+    <nav class="nav" aria-label="Sekcje">
+      <a href="#today">Dziś</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#outlook">Prognoza</a>
+      <a href="#explore">Ośrodki</a>
+    </nav>
+    <p class="stamp"><i class="dot" aria-hidden="true"></i><span id="stamp">Wczytywanie…</span></p>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Raport śnieżny z Alp</p>
+        <h1>Gdzie najebało<br />białego</h1>
+        <p class="lede">Świeży śnieg, pokrywa w dolinie i na szczytach oraz prognoza dla ośrodków narciarskich w Alpach — wszystko w jednym miejscu.</p>
+      </div>
+      <div class="hero-side">
+        <div class="stat-grid" id="heroStats"></div>
+        <p class="hero-note" id="heroNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="today">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Teraz</p>
+        <h2>Ranking opadów</h2>
+      </div>
+      <p class="section-sub">Centymetry, które spadły od północy — ośrodek po ośrodku.</p>
+    </div>
+    <div class="today-grid">
+      <article class="card chart-panel snow-card">
+        <div class="snow" id="todaySnow" aria-hidden="true"></div>
+        <div class="panel-head">
+          <h3>Top 12 dziś</h3>
+          <span class="pill-soft" id="todayStamp"></span>
+        </div>
+        <div class="bars" id="todayChart"></div>
+      </article>
+      <div class="side-stack">
+        <article class="card mini-panel">
+          <div class="panel-head"><h3>Ośrodki ze świeżym śniegiem</h3></div>
+          <div class="share" id="snowingShare"></div>
+        </article>
+        <article class="card mini-panel">
+          <div class="panel-head"><h3>Najwięcej w sezonie</h3></div>
+          <ol class="leader" id="depthLeader"></ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="mapa">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Rozkład w Alpach</p>
+        <h2>Mapa śniegu</h2>
+      </div>
+      <p class="section-sub">Kolor to śnieg od początku sezonu, wielkość — pokrywa na szczycie. Najedź na punkt lub kliknij, żeby zobaczyć szczegóły.</p>
+    </div>
+    <article class="card map-card">
+      <div class="map-shell" id="mapShell">
+        <svg class="alps-map" id="alpsMap" role="img" aria-label="Mapa ośrodków narciarskich w Alpach — kolor oznacza śnieg w sezonie, wielkość pokrywę na szczycie"></svg>
+        <div class="map-tip" id="mapTip" hidden></div>
+      </div>
+      <div class="map-legend">
+        <div class="legend-block">
+          <span class="legend-k">Sezon</span>
+          <span class="map-scale" aria-hidden="true"></span>
+          <span class="legend-ends"><span>0 cm</span><span id="scaleMax"></span></span>
+        </div>
+        <p class="map-note" id="mapNote"></p>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap section" id="outlook">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Najbliższy tydzień</p>
+        <h2>Tydzień przed nami</h2>
+      </div>
+      <p class="section-sub">Suma opadów we wszystkich ośrodkach — od dwóch tygodni wstecz po prognozę.</p>
+    </div>
+    <div class="outlook-grid">
+      <article class="card chart-panel">
+        <div class="panel-head">
+          <h3>Opad w Alpach</h3>
+          <span class="pill-soft">cm łącznie</span>
+        </div>
+        <div class="chart" id="weekChart"></div>
+        <div class="chart-legend" id="weekLegend"></div>
+      </article>
+      <article class="card">
+        <div class="panel-head"><h3>Według kraju</h3></div>
+        <div class="country-list" id="countryChart"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" id="explore">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Wszystkie ośrodki</p>
+        <h2>Przeglądaj Alpy</h2>
+      </div>
+      <p class="section-sub" id="resultCount"></p>
+    </div>
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Szukaj ośrodka, regionu lub terenu" autocomplete="off" aria-label="Szukaj ośrodków" />
+      </label>
+      <div class="chips" id="countryChips" role="group" aria-label="Filtruj po kraju"></div>
+      <label class="sort">
+        <span>Sortuj</span>
+        <select id="sort">
+          <option value="snow">Najwięcej dziś</option>
+          <option value="week">Najwięcej w prognozie (7 dni)</option>
+          <option value="season">Najwięcej w sezonie</option>
+          <option value="depth">Najgrubsza pokrywa</option>
+          <option value="name">Nazwa A–Z</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Żaden ośrodek nie pasuje do wyszukiwania.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-sm" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M2 19 9 6l3.6 6.2L15 8.4 22 19H2Z" fill="currentColor"/></svg></span>Gdzie <span class="brand-alt">najebało</span> białego</a>
+      <p class="footer-note">Opady i pokrywa śnieżna to wartości z otwartego API <a href="https://open-meteo.com" target="_blank" rel="noreferrer">Open-Meteo</a>, próbkowane na wysokości doliny i szczytu każdego ośrodka.</p>
+    </div>
+    <div>
+      <h3>Jak to czytać</h3>
+      <p class="footer-note">Długość tras i liczba wyciągów to publikowane statystyki ośrodków. Pogoda pochodzi z modelu siatkowego o rozdzielczości około 25 km, więc sąsiednie ośrodki mogą pokazywać identyczną pokrywę. Przed wyjazdem zawsze sprawdź oficjalny raport ośrodka.</p>
+    </div>
+    <div>
+      <h3>Migawka</h3>
+      <p class="footer-note" id="footerStamp">—</p>
+      <p class="footer-note muted">Niezależny projekt. Bez powiązań z ośrodkami, operatorami wyciągów czy organizacjami turystycznymi.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog id="detail" class="detail" aria-labelledby="detailTitle">
+  <div class="detail-inner">
+    <button class="detail-close" id="detailClose" aria-label="Zamknij">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div id="detailBody"></div>
+  </div>
+</dialog>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity=".38" />
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="barFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#a5f3fc" />
+    </linearGradient>
+    <linearGradient id="colFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a5f3fc" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#a5f3fc" />
+    </linearGradient>
+  </defs>
+</svg>
+
+<script src="data.js"></script>
+<script src="alps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
