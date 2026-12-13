@@ -4,6 +4,8 @@ on:
   schedule:
     # 05:10 UTC every day (06:10 in Poland in winter)
     - cron: "10 5 * * *"
+    # backup run at 08:10 UTC (09:10 in Poland), in case the first one is skipped
+    - cron: "10 8 * * *"
   workflow_dispatch:
 
 permissions:
